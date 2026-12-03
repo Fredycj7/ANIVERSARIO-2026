@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nuestros 4 años · 06.12.2022</title>
+<meta name="description" content="Cuatro años contigo. Un pequeño rincón para celebrarlo.">
+<meta property="og:title" content="Nuestros 4 años · 06.12.2022">
+<meta property="og:description" content="Cuatro años contigo. Un pequeño rincón para celebrarlo.">
+<meta property="og:image" content="fotos/2026-1.jpg">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --bg:#0d0a12; --bg2:#161021; --rosa:#e8a0b4; --rosa2:#c96b86;
+  --crema:#f7f0e7; --gris:#b6aabf; --linea:rgba(232,160,180,.22);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:radial-gradient(1100px 560px at 50% -8%,#2b1c35 0%,var(--bg) 58%) no-repeat,var(--bg);
+  color:var(--crema); font-family:Georgia,"Times New Roman",serif;
+  line-height:1.75; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+section{padding:78px 0}
+h2{font-size:clamp(1.5rem,4vw,2.1rem);font-weight:400;letter-spacing:.01em;margin-bottom:10px}
+.sub{color:var(--gris);font-size:.95rem;margin-bottom:34px}
+.eyebrow{
+  font-family:system-ui,sans-serif;font-size:.72rem;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--rosa);margin-bottom:14px;
+}
+
+/* PORTADA */
+.portada{
+  position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;
+  text-align:center;transition:opacity .8s ease,visibility .8s;
+  background:radial-gradient(900px 500px at 50% 20%,#2b1c35,#0d0a12 65%);
+}
+.portada.oculta{opacity:0;visibility:hidden}
+.portada-caja{padding:0 26px;max-width:520px}
+.portada h1{font-size:clamp(2rem,6vw,3.2rem);font-weight:400;line-height:1.2;margin:14px 0 10px}
+.portada h1 em{font-style:italic;color:var(--rosa)}
+.portada .mini{
+  font-family:system-ui,sans-serif;font-size:.72rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--gris);margin-top:18px;
+}
+.portada .btn{cursor:pointer}
+
+/* HERO */
+.hero{min-height:92vh;display:flex;align-items:center;text-align:center;position:relative;overflow:hidden}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 50% 120%,rgba(201,107,134,.22),transparent 60%);
+}
+.hero .wrap{position:relative;z-index:2}
+.hero h1{
+  font-size:clamp(2.1rem,6.4vw,3.7rem);font-weight:400;line-height:1.22;
+  margin:0 auto 22px;max-width:16ch;
+}
+.hero h1 em{font-style:italic;color:var(--rosa)}
+.hero p{color:var(--gris);max-width:52ch;margin:0 auto 34px;font-size:1.02rem}
+.fecha{
+  font-family:system-ui,sans-serif;font-size:.78rem;letter-spacing:.3em;
+  color:var(--rosa);text-transform:uppercase;
+}
+.btn{
+  display:inline-block;padding:14px 34px;border:1px solid var(--linea);border-radius:999px;
+  color:var(--crema);text-decoration:none;font-family:system-ui,sans-serif;font-size:.85rem;
+  letter-spacing:.12em;text-transform:uppercase;transition:.3s;background:rgba(232,160,180,.06);
+}
+.btn:hover{background:var(--rosa);color:#1a1018;border-color:var(--rosa)}
+
+/* CONTADOR */
+.contador{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:8px}
+.caja{
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));
+  border:1px solid var(--linea);border-radius:16px;padding:22px 10px;text-align:center;
+}
+.caja b{display:block;font-size:clamp(1.5rem,5vw,2.3rem);font-weight:400;color:var(--rosa);line-height:1.1}
+.caja span{
+  font-family:system-ui,sans-serif;font-size:.66rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--gris);
+}
+
+/* LINEA DE TIEMPO */
+.anio{margin-bottom:56px}
+.anio:last-child{margin-bottom:0}
+.anio-head{display:flex;align-items:baseline;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.anio-num{font-size:2.1rem;color:var(--rosa);line-height:1}
+.anio-txt{color:var(--gris);font-size:.95rem;font-style:italic}
+.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.galeria figure{
+  position:relative;overflow:hidden;border-radius:14px;border:1px solid var(--linea);
+  aspect-ratio:4/5;background:#1a1424;
+}
+.galeria img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.galeria figure:hover img{transform:scale(1.05)}
+.galeria img.girada{transform:rotate(180deg) !important}
+.galeria figure:hover img.girada{transform:rotate(180deg) scale(1.05) !important}
+
+/* RESTAURANTES */
+.grid-rest{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tarjeta{position:relative;cursor:pointer;display:block;height:100%}
+.tarjeta input{position:absolute;opacity:0;pointer-events:none}
+.cuerpo{
+  border:1px solid var(--linea);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.03);
+  transition:.3s;height:100%;display:flex;flex-direction:column;
+}
+.cuerpo .logo{
+  aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;
+  background:#fff;padding:18px;overflow:hidden;
+}
+.cuerpo .logo img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
+.cuerpo .nombre{
+  padding:16px 14px;text-align:center;font-size:.98rem;letter-spacing:.02em;
+  border-top:1px solid var(--linea);margin-top:auto;
+}
+.tarjeta:hover .cuerpo{border-color:rgba(232,160,180,.5);transform:translateY(-3px)}
+.tarjeta input:checked + .cuerpo{
+  border-color:var(--rosa);box-shadow:0 0 0 2px rgba(232,160,180,.35);
+  background:rgba(232,160,180,.09);
+}
+.tarjeta input:checked + .cuerpo .nombre{color:var(--rosa)}
+.tarjeta input:checked + .cuerpo .nombre::after{content:" ✓";color:var(--rosa)}
+
+/* FORM */
+.form{
+  max-width:620px;margin:0 auto;background:rgba(255,255,255,.03);
+  border:1px solid var(--linea);border-radius:22px;padding:34px 26px;
+}
+.campo{margin-bottom:20px}
+.campo label{
+  display:block;font-family:system-ui,sans-serif;font-size:.72rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--rosa);margin-bottom:8px;
+}
+.campo input,.campo textarea,.campo select{
+  width:100%;padding:13px 15px;border-radius:12px;border:1px solid var(--linea);
+  background:rgba(13,10,18,.7);color:var(--crema);font-family:inherit;font-size:1rem;
+}
+.campo input:focus,.campo textarea:focus,.campo select:focus{outline:none;border-color:var(--rosa)}
+.campo textarea{min-height:110px;resize:vertical}
+.enviar{
+  width:100%;padding:16px;border:none;border-radius:999px;cursor:pointer;
+  background:var(--rosa);color:#1a1018;font-family:system-ui,sans-serif;
+  font-size:.86rem;letter-spacing:.16em;text-transform:uppercase;transition:.3s;
+}
+.enviar:hover{background:#f2b8c8}
+
+/* PLAYLIST */
+.playlist{
+  max-width:620px;margin:0 auto;border:1px dashed var(--linea);border-radius:20px;
+  padding:40px 24px;text-align:center;color:var(--gris);
+}
+.playlist .nota{font-size:1.6rem;color:var(--rosa);margin-bottom:8px}
+
+/* BOTON DE SONIDO */
+.sonido{
+  position:fixed;right:16px;bottom:16px;z-index:98;width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--linea);background:rgba(13,10,18,.85);color:var(--rosa);
+  font-size:1rem;cursor:pointer;display:none;backdrop-filter:blur(6px);
+}
+.sonido.visible{display:block}
+
+footer{text-align:center;padding:60px 22px 70px;color:var(--gris);font-size:.85rem}
+footer .corazon{color:var(--rosa2);font-size:1.2rem}
+
+@media(max-width:900px){
+  .grid-rest{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:680px){
+  .grid-rest{grid-template-columns:repeat(2,1fr)}
+  .contador{grid-template-columns:repeat(2,1fr)}
+  section{padding:58px 0}
+}
+</style>
+</head>
+<body>
+
+<div class="portada" id="portada">
+  <div class="portada-caja">
+    <p class="fecha">06 · 12 · 2022</p>
+    <h1>Cuatro años de <em>nosotros</em></h1>
+    <p style="color:var(--gris);font-size:.95rem;margin-bottom:26px">Sube el volumen y entra.</p>
+    <button class="btn" id="entrar">CLIC ACA PARA INICIAR</button>
+    <p class="mini">♪ Soy todo tuyo — Tucanes de Tijuana</p>
+  </div>
+</div>
+
+<audio id="musica" src="musica/soy-todo-tuyo.mp3" loop preload="auto" playsinline></audio>
+<button class="sonido" id="sonido" aria-label="Silenciar o activar la música">♪</button>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="fecha">06 · 12 · 2022</p>
+    <h1>Cuatro años de <em>nosotros</em></h1>
+    <p>Hay fechas que uno recuerda sin mirar el calendario. La nuestra empezó un martes de diciembre y desde entonces no ha dejado de crecer.</p>
+    <a class="btn" href="#tiempo">Ver nuestro tiempo</a>
+  </div>
+</header>
+
+<section id="tiempo">
+  <div class="wrap">
+    <p class="eyebrow">Desde el primer día</p>
+    <h2>Lo que llevamos juntos</h2>
+    <p class="sub">Contando desde el 6 de diciembre de 2022, hasta este instante.</p>
+    <div class="contador">
+      <div class="caja"><b id="dias">—</b><span>Días</span></div>
+      <div class="caja"><b id="horas">—</b><span>Horas</span></div>
+      <div class="caja"><b id="min">—</b><span>Minutos</span></div>
+      <div class="caja"><b id="seg">—</b><span>Segundos</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="historia">
+  <div class="wrap">
+    <p class="eyebrow">Línea de tiempo</p>
+    <h2>Un año a la vez</h2>
+    <p class="sub">Cinco años de fotos, cinco versiones de nosotros.</p>
+
+    <div class="anio">
+      <div class="anio-head"><span class="anio-num">2022</span><span class="anio-txt">Donde todo comenzó</span></div>
+      <div class="galeria">
+        <figure><img src="fotos/2022-1.jpg" alt="Plaza de noche" loading="lazy"></figure>
+        <figure><img src="fotos/2022-2.jpg" alt="Salón de evento" loading="lazy"></figure>
+        <figure><img src="fotos/2022-3.jpg" alt="Árbol de Navidad" loading="lazy"></figure>
+        <figure><img src="fotos/2022-4.jpg" alt="De noche entre plantas" class="girada" loading="lazy"></figure>
+      </div>
+    </div>
+
+    <div class="anio">
+      <div class="anio-head"><span class="anio-num">2023</span><span class="anio-txt">Nuestro primer año completo</span></div>
+      <div class="galeria">
+        <figure><img src="fotos/2023-1.jpg" alt="Feria" loading="lazy"></figure>
+        <figure><img src="fotos/2023-2.jpg" alt="Centro comercial" loading="lazy"></figure>
+        <figure><img src="fotos/2023-3.jpg" alt="Centro comercial" loading="lazy"></figure>
+        <figure><img src="fotos/2023-4.jpg" alt="Naturaleza" loading="lazy"></figure>
+        <figure><img src="fotos/2023-5.jpg" alt="Terraza con café" loading="lazy"></figure>
+        <figure><img src="fotos/2023-6.jpg" alt="Carpa azul" loading="lazy"></figure>
+      </div>
+    </div>
+
+    <div class="anio">
+      <div class="anio-head"><span class="anio-num">2024</span><span class="anio-txt">Los viajes y las noches largas</span></div>
+      <div class="galeria">
+        <figure><img src="fotos/2024-1.jpg" alt="Mirador con lago" loading="lazy"></figure>
+        <figure><img src="fotos/2024-2.jpg" alt="Torre iluminada" loading="lazy"></figure>
+        <figure><img src="fotos/2024-3.jpg" alt="Calle con luces" loading="lazy"></figure>
+        <figure><img src="fotos/2024-4.jpg" alt="Centro comercial en Navidad" loading="lazy"></figure>
+      </div>
+    </div>
+
+    <div class="anio">
+      <div class="anio-head"><span class="anio-num">2025</span><span class="anio-txt">Las costumbres que se volvieron nuestras</span></div>
+      <div class="galeria">
+        <figure><img src="fotos/2025-1.jpg" alt="Navidad" loading="lazy"></figure>
+        <figure><img src="fotos/2025-2.jpg" alt="Restaurante" loading="lazy"></figure>
+        <figure><img src="fotos/2025-3.jpg" alt="Comida china" loading="lazy"></figure>
+      </div>
+    </div>
+
+    <div class="anio">
+      <div class="anio-head"><span class="anio-num">2026</span><span class="anio-txt">El año en que llegamos aquí</span></div>
+      <div class="galeria">
+        <figure><img src="fotos/2026-1.jpg" alt="Evento de noche" loading="lazy"></figure>
+        <figure><img src="fotos/2026-2.jpg" alt="Restaurante" loading="lazy"></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="restaurantes">
+  <div class="wrap">
+    <p class="eyebrow">Cuando Vuelvas iremos a donde hayas escogido.</p>
+    <h2>Elige dónde celebramos</h2>
+    <p class="sub">Toca la tarjeta del lugar que más te guste para ir a celebrar. Tu elección llega directo a mí.</p>
+
+    <form name="eleccion" method="POST" action="https://formspree.io/f/myejgwyl">
+      <input type="hidden" name="_subject" value="Elección de restaurante · Aniversario">
+      <p hidden><label>No llenar: <input name="_gotcha"></label></p>
+
+      <div class="grid-rest">
+
+        <label class="tarjeta">
+          <input type="radio" name="restaurante" value="Taquería El Camioncito" required>
+          <div class="cuerpo">
+            <div class="logo"><img src="restaurantes/camioncito.png" alt="Taquería El Camioncito"></div>
+            <div class="nombre">Taquería El Camioncito</div>
+          </div>
+        </label>
+
+        <label class="tarjeta">
+          <input type="radio" name="restaurante" value="Castor's Pizza">
+          <div class="cuerpo">
+            <div class="logo"><img src="restaurantes/castors.png" alt="Castor's Pizza"></div>
+            <div class="nombre">Castor's Pizza</div>
+          </div>
+        </label>
+
+        <label class="tarjeta">
+          <input type="radio" name="restaurante" value="Dobladas San Carlos">
+          <div class="cuerpo">
+            <div class="logo"><img src="restaurantes/dobladas.png" alt="Dobladas San Carlos"></div>
+            <div class="nombre">Dobladas San Carlos</div>
+          </div>
+        </label>
+
+        <label class="tarjeta">
+          <input type="radio" name="restaurante" value="Patsy">
+          <div class="cuerpo">
+            <div class="logo"><img src="restaurantes/patsy.png" alt="Patsy"></div>
+            <div class="nombre">Patsy</div>
+          </div>
+        </label>
+
+        <label class="tarjeta">
+          <input type="radio" name="restaurante" value="Goliat Burger">
+          <div class="cuerpo">
+            <div class="logo"><img src="restaurantes/goliat.jpeg" alt="Goliat Burger"></div>
+            <div class="nombre">Goliat Burger</div>
+          </div>
+        </label>
+
+        <label class="tarjeta">
+          <input type="radio" name="restaurante" value="Carpa Restaurante">
+          <div class="cuerpo">
+            <div class="logo"><img src="restaurantes/carpa.jpeg" alt="Carpa Restaurante"></div>
+            <div class="nombre">Carpa Restaurante</div>
+          </div>
+        </label>
+
+        <label class="tarjeta">
+          <input type="radio" name="restaurante" value="Pupusas La Rica">
+          <div class="cuerpo">
+            <div class="logo"><img src="restaurantes/larica.png" alt="Pupusas La Rica"></div>
+            <div class="nombre">Pupusas La Rica</div>
+          </div>
+        </label>
+
+        <label class="tarjeta">
+          <input type="radio" name="restaurante" value="Los 3 Tiempos">
+          <div class="cuerpo">
+            <div class="logo"><img src="restaurantes/l3t.webp" alt="Los 3 Tiempos"></div>
+            <div class="nombre">Los 3 Tiempos</div>
+          </div>
+        </label>
+
+      </div>
+
+      <div class="form" style="margin-top:34px">
+        <div class="campo">
+          <label for="nombre">Tu nombre</label>
+          <input id="nombre" name="nombre" type="text" placeholder="¿Quién?" required>
+        </div>
+        <div class="campo">
+          <label for="mensaje">Un mensaje para mí (opcional)</label>
+          <textarea id="mensaje" name="mensaje" placeholder="Escríbeme algo…"></textarea>
+        </div>
+        <button class="enviar" type="submit">Enviar mi elección</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section id="playlist">
+  <div class="wrap">
+    <p class="eyebrow">Nuestra musica.</p>
+    <h2>La canción de nosotros</h2>
+    <p class="sub" style="text-align:center">Dale play y léeme el resto con esta música de fondo.</p>
+
+    <div class="playlist">
+      <div class="nota">♪</div>
+      <p>Soy todo tuyo — Tucanes de Tijuana</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Hecho a mano, con todo el amor del mundo.</p>
+  <p>Te amo mucho, y estos cuatro años son solo el comienzo.</p>
+  <p>Gracias por elegirme cada día, TE AMO NOEMI...!!!</p>
+  <p class="corazon">♥</p>
+  <p>06 · 12 · 2022 — 06 · 12 · 2026</p>
+</footer>
+
+<script>
+(function(){
+  var audio = document.getElementById('musica'),
+      portada = document.getElementById('portada'),
+      entrar = document.getElementById('entrar'),
+      boton = document.getElementById('sonido');
+
+  function revelar(){
+    portada.classList.add('oculta');
+    boton.classList.add('visible');
+  }
+
+  audio.volume = 0.55;
+
+  var intento = audio.play();
+  if (intento && intento.then) {
+    intento.then(revelar).catch(function(){});
+  }
+
+  entrar.addEventListener('click', function(){
+    var p = audio.play();
+    if (p && p.catch) { p.catch(function(){}); }
+    revelar();
+  });
+
+  boton.addEventListener('click', function(){
+    if (audio.paused) {
+      audio.play();
+      boton.textContent = '♪';
+    } else {
+      audio.pause();
+      boton.textContent = '✕';
+    }
+  });
+})();
+
+(function(){
+  var inicio = new Date(2022, 11, 6, 0, 0, 0);
+  var d = document.getElementById('dias'),
+      h = document.getElementById('horas'),
+      m = document.getElementById('min'),
+      s = document.getElementById('seg');
+  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+  function tick(){
+    var ms = Date.now() - inicio.getTime();
+    d.textContent = Math.floor(ms / 86400000).toLocaleString('es-GT');
+    h.textContent = pad(Math.floor(ms / 3600000) % 24);
+    m.textContent = pad(Math.floor(ms / 60000) % 60);
+    s.textContent = pad(Math.floor(ms / 1000) % 60);
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>
